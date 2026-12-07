@@ -1,0 +1,22 @@
+Junior Java Backend Developer
+
+We are looking for an entry-level Java Backend Developer to build and maintain scalable web applications.
+
+Required skills:
+- Core Java, object-oriented programming, data structures and algorithms
+- Spring Boot, REST APIs and microservices fundamentals
+- MySQL or PostgreSQL and database design
+- Git and GitHub
+- HTML, CSS and JavaScript familiarity
+- Problem solving, communication and teamwork
+
+Responsibilities:
+- Develop, test and maintain backend services using Java and Spring Boot.
+- Design REST API endpoints and integrate databases.
+- Collaborate with frontend developers and QA engineers.
+- Debug issues, write readable code and participate in code reviews.
+- Build academic or personal projects and document the implementation.
+
+Education and experience:
+- Bachelor's degree in Computer Science, IT or a related discipline.
+- Fresh graduates and candidates with internship or project experience are welcome.
