@@ -133,6 +133,25 @@ The ATS compatibility score is an estimated assessment and does not guarantee ac
 - Additional career recommendations.
 - Cloud deployment.
 
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.jpeg)
+
+### Login Page
+![Login Page](screenshots/Login-page.jpeg)
+
+### Resume Upload
+![Resume Upload](screenshots/Uploading-page.jpeg)
+
+### ATS Score Analysis
+![Score Analysis](screenshots/Score-analysis.jpeg)
+
+### Analysis History
+![Analysis History](screenshots/Analysis-History.jpeg)
+
+
 ## Author
 
 **Lubitha S**
