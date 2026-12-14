@@ -1,106 +1,146 @@
 # AI Resume Checker
 
-A runnable full-stack ATS-style resume analysis app built with React + Vite, Tailwind CSS, Express, MongoDB/Mongoose, JWT, PDF/DOCX parsing, and a transparent rule-based scoring engine.
+An AI-powered full-stack web application that analyses resumes against job descriptions and provides estimated ATS compatibility scores, skill-gap analysis, and actionable improvement suggestions.
 
-## Features
-- Register/login with hashed passwords and JWT-protected APIs
-- Upload PDF/DOCX resumes (5 MB limit), extract text and preview it
-- Paste a job description and analyze skills, experience, education, and project/domain relevance
-- Weighted ATS estimate: Skills 40%, Experience 15%, Education 15%, Projects/domain 30%
-- Matched/missing/partial skills, improvement suggestions, analysis history and deletion
-- Download a printable HTML report (use browser Print → Save as PDF)
-- Responsive dark navy/purple dashboard
+## Project Overview
 
-> The score is an estimate based on transparent keyword/rule matching. It is not an actual ATS result or a guarantee of passing an employer's screening system.
+AI Resume Checker is designed to help job seekers understand how well their resumes match specific job opportunities. Users can upload their resumes, enter a job description, and receive an intelligent analysis with detailed feedback.
 
-## Requirements
-- Windows 11
-- Node.js 20+ (Node 22 recommended)
-- MongoDB Community Server running locally OR a MongoDB Atlas connection string
+The application integrates Google Gemini AI for resume evaluation and includes a rule-based fallback analyzer.
 
-## Run on Windows (two terminals)
-1. Extract this ZIP.
-2. Open CMD in the extracted `ai-resume-checker` folder.
-3. Copy environment examples:
-   - `copy backend\.env.example backend\.env`
-   - `copy frontend\.env.example frontend\.env`
-4. Edit `backend\.env` and set `MONGO_URI`. For local MongoDB, the default is:
-   `mongodb://127.0.0.1:27017/ai_resume_checker`
-5. Install packages:
-   ```
-   cd backend
-   npm install
-   cd ..\frontend
-   npm install
-   ```
-6. Start backend in Terminal 1:
-   ```
-   cd backend
-   npm run dev
-   ```
-   Expected: API running at http://localhost:5000 and MongoDB connected.
-7. Start frontend in Terminal 2:
-   ```
-   cd frontend
-   npm run dev
-   ```
-8. Open http://localhost:5173, register an account, upload a PDF/DOCX, paste a job description, and analyze.
+## Key Features
 
-## Sample job description
-See `sample-data/sample-job-description.txt`. A DOCX sample resume is included as `sample-data/sample-resume.docx`.
+- **Resume Upload:** Supports PDF and DOCX formats.
+- **AI-Powered Analysis:** Uses Google Gemini API to evaluate resumes.
+- **ATS Compatibility Score:** Generates an estimated score between 0 and 100.
+- **Candidate Name Detection:** Extracts the candidate's name from the resume.
+- **Skill Matching:** Identifies matched, partially matched, and missing skills.
+- **Improvement Suggestions:** Provides actionable recommendations.
+- **Formatting Feedback:** Offers feedback based on extracted resume content.
+- **PDF Report Generation:** Generates downloadable analysis reports.
+- **Analysis History:** Stores and displays previous analyses.
+- **Fallback Analysis:** Uses rule-based analysis when AI is unavailable.
 
-## API overview
-| Method | Endpoint | Auth | Purpose |
-|---|---|---|---|
-| POST | `/api/auth/register` | No | Create account |
-| POST | `/api/auth/login` | No | Login |
-| GET | `/api/auth/me` | Yes | Current user |
-| POST | `/api/resumes/upload` | Yes | Upload PDF/DOCX |
-| POST | `/api/analysis` | Yes | Analyze resume against job description |
-| GET | `/api/analysis` | Yes | List history |
-| GET | `/api/analysis/:id` | Yes | Get report |
-| DELETE | `/api/analysis/:id` | Yes | Delete report |
-| GET | `/api/health` | No | Health check |
+## Technology Stack
 
-All protected endpoints use `Authorization: Bearer <token>`. Upload uses multipart form-data field `resume`. Analysis JSON:
-```json
-{
-  "resumeId": "MONGODB_RESUME_ID",
-  "jobTitle": "Junior Java Developer",
-  "company": "Example company",
-  "jobDescription": "Paste the complete job description here"
-}
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- Axios
+- Lucide React
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+
+### AI and Document Processing
+- Google Gemini API
+- PDF-Parse
+- Mammoth
+- PDFKit
+
+## Application Workflow
+
+1. Upload a resume in PDF or DOCX format.
+2. Enter the target job title and job description.
+3. Extract resume content automatically.
+4. Analyse the resume against job requirements.
+5. Generate an estimated ATS score.
+6. Review matched, partially matched, and missing skills.
+7. View improvement suggestions and formatting feedback.
+8. Download the analysis as a PDF report.
+
+## Project Structure
+
+```text
+AI-Resume-Checker/
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── services/
+│   └── package.json
+│
+└── README.md
 ```
 
-## Postman quick test
-1. Register with `POST http://localhost:5000/api/auth/register`, body → raw → JSON:
-   `{"name":"Demo User","email":"demo@example.com","password":"Demo@12345"}`
-2. Copy `token` from response.
-3. Upload: `POST /api/resumes/upload`, Authorization Bearer token, Body → form-data, key `resume` (type File).
-4. Copy `resume._id`.
-5. Analyze: `POST /api/analysis`, Bearer token, JSON as shown above.
-6. List history: `GET /api/analysis`.
+## Getting Started
 
-## GitHub upload
-Create an empty GitHub repository, then from the project root:
+### Prerequisites
+- Node.js
+- MongoDB
+- Google Gemini API key
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/lubitha2212/AI-Resume-Checker.git
+cd AI-Resume-Checker
 ```
-git init
-git add .
-git commit -m "Build AI Resume Checker full-stack application"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/ai-resume-checker.git
-git push -u origin main
+
+### 2. Install frontend dependencies
+
+```bash
+cd frontend
+npm install
 ```
-Do not commit real `.env` files, passwords, tokens, or private resumes. `.gitignore` excludes them.
 
-## Deployment notes
-- Deploy backend to Render/Railway and set `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, and `NODE_ENV=production`.
-- Deploy frontend to Vercel/Netlify and set `VITE_API_URL` to the deployed backend URL plus `/api`.
-- Configure backend CORS `CLIENT_URL` to the deployed frontend origin.
-- Use MongoDB Atlas for hosted database. Set a strong unique JWT secret.
-- For production, add HTTPS, rate limiting, monitoring, malware scanning, and a privacy/retention policy before accepting public resumes.
+### 3. Install backend dependencies
 
-## Important limitations
-- This is a complete runnable portfolio MVP, not a legally validated hiring system.
-- Parsing quality depends on PDF/DOCX structure. Scanned image-only PDFs need OCR, which is not included.
-- Analysis uses local rules and keyword matching; optional external AI integration is intentionally not required, so it works without API keys.
+Open a separate terminal:
+
+```bash
+cd backend
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file inside the backend folder and configure the required settings, such as:
+
+- MongoDB connection string
+- Gemini API key
+- Authentication secrets
+- Backend configuration
+
+Never commit `.env` files or expose API keys.
+
+### 5. Run the application
+
+Start the backend and frontend in separate terminals using their configured development scripts.
+
+Open the local URL displayed by Vite in your browser.
+
+## Important Note
+
+The ATS compatibility score is an estimated assessment and does not guarantee actual results from an employer's Applicant Tracking System.
+
+## Future Enhancements
+
+- AI-assisted resume improvement.
+- Multiple job-description comparisons.
+- Advanced resume formatting analysis.
+- Additional career recommendations.
+- Cloud deployment.
+
+## Author
+
+**Lubitha S**
+
+Computer Science and Engineering
+
+GitHub: [lubitha2212](https://github.com/lubitha2212)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
